@@ -1,0 +1,133 @@
+MODO EMPRESA DO OPENCODE (OpenRouter direto - DeepSeek V4.1 Flash 1214)
+========================================================================
+
+1) O que e isto
+   Uma equipe de agentes para o OpenCode, inspirada no "modo empresa" do Claude Code:
+   o Diretor conversa com voce, distribui o trabalho para Desenvolvedor, Executor,
+   Explorador, Otimizador e Tech Leads (quando a tarefa e grande) e avisa quando cada equipe entrega.
+   Code Review, Design Review e QA entram nos marcos e na publicacao.
+   Ha um painel ("telinha") que mostra a equipe trabalhando num escritorio 3D isometrico.
+   O fluxo de producao tem criterio de aceite, teste basico e, quando voce pedir, otimizador;
+   ao subir (git/Vercel), checklist, code-review, verificacao pos-deploy e rollback
+   registrados em memoria/empresa/releases.md.
+
+   Todos os agentes falam direto com a OpenRouter usando o mesmo modelo:
+     DeepSeek V4.1 Flash 1214 (deepseek/deepseek-v4.1-flash-1214)
+   O que muda entre os agentes e o nivel de raciocinio (high, low ou none), escolhido
+   para manter a qualidade nas decisoes e gastar menos no trabalho mecanico.
+
+   Roteamento do modelo na OpenRouter:
+     Fireworks (fireworks/spot/flex) como principal
+     Cloudflare como fallback (sem outros provedores)
+
+2) O que voce precisa
+   - OpenCode instalado. Se nao estiver, o instalar.bat baixa o pacote oficial do Windows
+     e coloca em %USERPROFILE%\.opencode\bin\opencode.exe.
+   - Uma conta na OpenRouter com chave (comeca com sk-or-):
+     * Crie a conta em https://openrouter.ai e coloque credito em
+       https://openrouter.ai/settings/credits
+     * Chave: https://openrouter.ai/settings/keys ("Create Key").
+     * A chave fica em %USERPROFILE%\.local\share\opencode\auth.json, entrada "openrouter".
+     * Nao precisa de Node.js nem de chave de outro provedor.
+   - Python 3 (o instalador instala sozinho pelo winget se nao tiver) para a telinha.
+     Sem Python o modo empresa funciona igual, so sem a telinha.
+
+3) Instalar
+   - Extraia o ZIP inteiro (nao rode de dentro do ZIP).
+   - De duplo clique em instalar.bat.
+   - Ele pede a chave da OpenRouter. Se o OpenCode ja tiver uma chave guardada, pode
+     deixar vazio e apertar Enter para manter.
+   - Ele copia os agentes, scripts e painel, e ajusta o opencode.json para:
+       * modelo padrao e agents.build em openrouter/deepseek/deepseek-v4.1-flash-1214#low
+       * agents.plan em openrouter/deepseek/deepseek-v4.1-flash-1214#high
+       * agents.compaction em openrouter/deepseek/deepseek-v4.1-flash-1214#low
+       * roteamento da OpenRouter: Fireworks (fireworks/spot/flex) principal, Cloudflare como fallback
+       * limite de entrada de 200000 tokens no modelo
+       * tool_output (500 linhas / 20000 bytes) e compactacao automatica
+   - Se o seu ~/.config/opencode/opencode.json ja existir, o restante e preservado e
+     um backup (.bak-openrouter-...) e criado antes de alterar.
+   - Configuracoes antigas de intermediario local sao removidas da configuracao.
+
+4) Abrir
+   - Feche o instalador e abra um terminal NOVO (Prompt de Comando ou PowerShell).
+   - Va para a pasta do seu projeto:  cd C:\caminho\do\projeto
+   - Digite:  opencode-empresa
+   - Isso cria uma sessao nova do OpenCode ja com o agente Diretor, abre a telinha
+     "OpenCode Empresa" e inicia o OpenCode.
+   - Fale com o Diretor em portugues; ele distribui o trabalho para a equipe.
+   - Versao menor, sem Tech Leads:  opencode-deus
+   - Na telinha: "Abrir projeto" escolhe a pasta; "Nova sessao" limpa o contexto.
+
+5) Reaplicar os modelos depois
+   Abra um terminal e digite:
+      opencode-modelos openrouter
+   Os aliases antigos (1214, deepseek, router, misto, free, hibrido, gratis) continuam
+   aceitos, mas todos aplicam o mesmo modelo direto. Sessoes ja abertas continuam com o
+   modelo com que comecaram; abra uma sessao nova (opencode-empresa) para usar o novo.
+   (Alternativa: rode o instalar.bat outra vez.)
+
+6) Onde fica cada coisa
+   - Agentes:        %USERPROFILE%\.config\opencode\agents\*.md
+   - Atalhos:        %USERPROFILE%\bin\opencode-empresa.cmd, opencode-deus.cmd, opencode-modelos.cmd
+   - Scripts:        %USERPROFILE%\.config\opencode\ (abrir.py, trocar-modelos.bat/.ps1, garantir-config.ps1)
+   - Painel:         %USERPROFILE%\.config\opencode\painel-empresa\
+   - Config OpenCode:%USERPROFILE%\.config\opencode\opencode.json
+   - Prints:         %USERPROFILE%\opencode-prints\
+   - Memoria do projeto: <seu-projeto>\memoria\empresa\quadro.md, D<n>.md e releases.md
+
+7) Modelos, niveis e economia
+   Agentes do modo empresa (nivel de raciocinio):
+     high  diretor, orquestrador, tech-lead, code-review
+           (tambem diretor-jogos e game-designer, se instalados pelo modo jogos)
+     low   desenvolvedor, otimizador, qa, design-review, brainstorm, ideias, cetico, arte
+           (tambem designer, programador, programador-jogos, qa-jogos,
+            artista-jogos, audio-jogos, cavecrew-builder e cavecrew-reviewer, se instalados)
+     none  executor, explorador, cavecrew-investigator
+     low   compactacao automatica (agents.compaction)
+
+   Modelo configurado no opencode.json:
+     provider: openrouter
+     model: deepseek/deepseek-v4.1-flash-1214
+     referencia completa: openrouter/deepseek/deepseek-v4.1-flash-1214#<nivel>
+     roteamento: { order: ["fireworks/spot/flex", "cloudflare"], allow_fallbacks: false }
+
+   A OpenRouter tenta primeiro o Fireworks (fireworks/spot/flex); se ele falhar ou
+   limitar, usa o Cloudflare como fallback. Nenhum outro provedor publico e usado.
+   O cache de prompt da OpenRouter continua valendo entre turnos da mesma sessao.
+
+   Economia configurada no opencode.json:
+     - tool_output: no maximo 500 linhas e 20000 bytes por saida de ferramenta.
+     - limite de entrada de 200000 tokens (compacta antes de encher o contexto).
+     - compactacao automatica no nivel low.
+     - prune de compactacao desligado para nao invalidar cache de prompt.
+     - executor e explorador rodam com raciocinio none: o mais barato para tarefa
+       mecanica e leitura; desenvolvedor, otimizador e qa ficam em low; decisoes ficam em high.
+
+   O volume maior do dia costuma ficar em build/desenvolvedor (low). Por isso o modelo
+   padrao e o build usam low, e o plan usa high. Se quiser ainda mais economia numa
+   tarefa simples, peca "use o executor" ou "use o explorador" (nivel none).
+
+8) Dicas para economizar
+   1. Para coisas pequenas (trocar texto, cor, rodar comando) peca ja "use o executor".
+   2. Investigacao e triagem vao para o explorador (nivel none, somente leitura).
+   3. Nao deixe o tech-lead para tarefa pequena: ele usa nivel high.
+   4. Se o executor ou o explorador falhar 2 vezes seguidas no mesmo teste ou edicao,
+      a regra de escalonamento repassa a etapa ao desenvolvedor com o erro exato.
+   5. Peca uma coisa de cada vez e seja especifico (arquivo e o que mudar).
+   6. Quando um assunto terminar, comece uma sessao nova (opencode-empresa de novo).
+      A memoria da empresa fica em memoria/empresa/quadro.md, entao nada se perde.
+   7. Acompanhe o gasto em https://openrouter.ai/activity.
+
+9) Solucao de problemas
+   - O atalho nao e reconhecido: feche e abra um terminal NOVO. Se precisar, rode de
+     novo o instalar.bat.
+   - "Modelo indisponivel" ou erro 401: confira a chave em auth.json (entrada "openrouter")
+     com "opencode auth list" e os creditos em https://openrouter.ai/settings/credits.
+   - Erro 429 ou de provedor: a OpenRouter tenta o Cloudflare como fallback; se ambos falharem, espere e tente de novo.
+   - A telinha nao abriu: rode o instalar.bat de novo para criar a .venv com pywebview;
+     o modo empresa continua funcionando sem a telinha no terminal.
+   - O atalho abriu o OpenCode sem o Diretor: escolha o agente "Diretor" com /agents
+     (ou Shift+Tab) e o modelo no /models.
+   - Erros do painel ficam em %LOCALAPPDATA%\opencode-empresa-painel\erro.log.
+   - A telinha mostra a lista dos agentes em vez do escritorio 3D quando o WebGL nao
+     funciona: o painel continua util.

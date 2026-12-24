@@ -1,0 +1,33 @@
+# Segredos e credenciais (nunca versionar)
+auth.json
+**/auth.json
+.env
+.env.*
+*.key
+*.pem
+*.p12
+settings.local.json
+**/.claude/
+
+# Ambiente local
+.venv/
+**/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Backups, logs e temporarios
+*.bak
+*.bak-*
+*.bak.*
+*.backup*
+*.orig
+backup/
+*.log
+tmp/
+temp/
+
+# Sistema
+Thumbs.db
+Desktop.ini
+.DS_Store

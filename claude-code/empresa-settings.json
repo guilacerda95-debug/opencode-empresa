@@ -1,0 +1,13 @@
+{
+    "disableClaudeAiConnectors":  true,
+    "autoCompactWindow":  200000,
+    "promptSuggestionEnabled":  false,
+    "env":  {
+                "ANTHROPIC_API_KEY":  "",
+                "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY":  "1",
+                "CLAUDE_CODE_IDLE_COMPACT_MIN_TOKENS":  "100000",
+                "ANTHROPIC_DEFAULT_OPUS_MODEL":  "nvidia/nemotron-3-ultra-550b-a55b:free",
+                "ANTHROPIC_DEFAULT_SONNET_MODEL":  "z-ai/glm-5.3:free",
+                "ANTHROPIC_DEFAULT_HAIKU_MODEL":  "nvidia/nemotron-3.5-lightning:free"
+            }
+}
