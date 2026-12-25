@@ -89,6 +89,29 @@ try {
   Set-Prop $compaction 'auto' $true
   if (($compaction.PSObject.Properties.Name -contains 'prune') -and ($compaction.prune -eq $true)) { Set-Prop $compaction 'prune' $false }
 
+  # 6) Trava de acoes sem volta: negadas mesmo com --auto (PowerShell, cmd e bash)
+  $regras = @(
+    '*git push*', '& *git* push*', '*git -* push*', '*git.exe push*',
+    '*git reset*--hard*', '*git -* reset*--hard*', '& *git* reset*--hard*', '*git.exe reset*--hard*',
+    '*git clean*', '*git -* clean*', '& *git* clean*', '*git.exe clean*',
+    '*rm -*r*', '*rd */s*', '*rmdir */s*', '*del */s*', '*erase */s*', '*deltree*',
+    '*remove-item *-rec*', '*ri *-rec*', '*rm *-rec*', '*del *-rec*', '*erase *-rec*', '*rmdir *-rec*', '*rd *-rec*',
+    'vercel*', '* vercel*', '*vercel *', 'npx *vercel*', 'pnpm *vercel*', 'yarn *vercel*', 'bunx *vercel*',
+    '*\vercel.cmd*', '*\vercel.exe*', '*\vercel.ps1*'
+  )
+  $perms = @()
+  if ($j.PSObject.Properties.Name -contains 'permissions') {
+    foreach ($p in @($j.permissions)) { if ($null -ne $p) { $perms += $p } }
+  }
+  foreach ($r in $regras) {
+    $existe = $false
+    foreach ($p in @($perms)) {
+      if (([string]$p.action -eq 'shell') -and ([string]$p.resource -eq $r) -and ([string]$p.effect -eq 'deny')) { $existe = $true; break }
+    }
+    if (-not $existe) { $perms += [pscustomobject]@{ action = 'shell'; resource = $r; effect = 'deny' } }
+  }
+  Set-Prop $j 'permissions' $perms
+
   $novo = $j | ConvertTo-Json -Depth 100
   if ($novo -ne $bruto) {
     if (Test-Path $arq) {

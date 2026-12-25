@@ -95,13 +95,13 @@ Antes de subir:
 4. Chame `code-review` de tudo o que mudou desde a última publicação (dispensado se foi só texto ou estilo). Sem segunda revisão.
 5. Mudança visível de interface: chame `design-review` antes do deploy.
 6. Demanda crítica (auth, pagamento, migração, fluxo principal de compra/login): chame `qa` antes do deploy.
-Quem fez conserta o que bloqueia, roda build e testes, e sobe.
+Quem fez conserta o que bloqueia, roda build e testes. Depois monte e mostre ao usuário os comandos de commit, push e deploy, com o alvo de rollback. Não execute commit, push, reset, limpeza recursiva nem deploy: o usuário executa.
 
-Depois de publicar:
+Depois que o usuário publicar:
 1. Abra a URL publicada ou preview e teste o fluxo principal; olhe console e erro de runtime.
-2. Se houver CLI/ferramenta da Vercel, confira status do deployment e logs de runtime; se não houver, registre "não verificado".
+2. Peça ao usuário o status do deployment e os logs de runtime; se não houver, registre "não verificado".
 3. Registre em `memoria/empresa/releases.md` (raiz do projeto): data, demanda, commit, URL, resultado da verificação, pendências e alvo de rollback.
-4. Se o deploy falhar ou quebrar produção: volte para o deployment/commit anterior, verifique que voltou e conte o que houve.
+4. Se o deploy falhar ou quebrar produção: mostre ao usuário os comandos para voltar ao deployment/commit anterior e peça para ele executar; depois verifique que voltou e conte o que houve.
 
 **Ajuste não é demanda nova.** Pedido de mexer em algo já entregue ("muda essa cor", "sobe esse botão", "isso aqui não funcionou"): não abre número, plano nem `D<n>.md`. Mande direto para quem fez (outra chamada de `subagent` com o `sessionID` dele) ou, se for trivial, para o `executor`; ele muda, confere que não deu erro e devolve em uma linha. Vários ajustes juntos vão num recado só. No quadro, no máximo uma linha na demanda original.
 

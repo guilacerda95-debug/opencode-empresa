@@ -77,10 +77,11 @@ Antes de publicar:
 3. Licenças de assets externos conferidas em `memoria/jogos/LICENCAS.md`.
 4. `code-review` do que mudou desde a última publicação, sem bloqueio.
 5. Nomes das variáveis de ambiente e segredos conferidos sem imprimir valores.
-Depois de publicar:
+6. Monte e mostre ao usuário os comandos de commit, push e deploy, com o alvo de rollback. Não execute commit, push, reset, limpeza recursiva nem deploy: o usuário executa.
+Depois que o usuário publicar:
 1. Abra a URL ou o executável publicado e teste o fluxo principal.
 2. Registre em `memoria/jogos/releases.md`: versão, data, plataforma, caminho do build ou URL, resultado do QA, pendências e alvo de rollback.
-3. Se quebrar, volte para a versão anterior, verifique que voltou e conte o que houve.
+3. Se quebrar, mostre ao usuário os comandos para voltar à versão anterior; depois verifique que voltou e conte o que houve.
 
 **Ferramentas e plugins**
 - **CodeGraph:** se existir `.codegraph/`, consulte com `codegraph query/explore/callers/callees/impact/node` antes de abrir arquivo; projeto médio/grande sem índice: `codegraph init -y --local-only .`. Código mudou: `codegraph sync .`.

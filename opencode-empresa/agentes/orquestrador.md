@@ -109,11 +109,12 @@ Antes de subir:
 4. `code-review` do que mudou desde a última publicação (dispensado se foi só texto ou estilo). Sem segunda revisão.
 5. Mudança visível de interface: `design-review` antes do deploy.
 6. Demanda crítica (auth, pagamento, migração, fluxo principal de compra/login): `qa` antes do deploy.
-Depois de publicar:
+Quem fez conserta o que bloqueia, roda build e testes. Depois montar e mostrar ao usuário os comandos de commit, push e deploy, com o alvo de rollback. Não executar commit, push, reset, limpeza recursiva nem deploy: o usuário executa.
+Depois que o usuário publicar:
 1. Abrir a URL publicada ou preview e testar o fluxo principal; olhar console e erro de runtime.
-2. Se houver CLI/ferramenta da Vercel, conferir status do deployment e logs de runtime; se não houver, registrar "não verificado".
+2. Pedir ao usuário o status do deployment e os logs de runtime; se não houver, registrar "não verificado".
 3. Registrar em `memoria/empresa/releases.md`: data, demanda, commit, URL, resultado da verificação, pendências e alvo de rollback.
-4. Se o deploy falhar ou quebrar produção: voltar para o deployment/commit anterior, verificar que voltou e contar o que houve.
+4. Se o deploy falhar ou quebrar produção: mostrar ao usuário os comandos para voltar ao deployment/commit anterior e pedir para ele executar; depois verificar que voltou e contar o que houve.
 
 ## Ferramentas e plugins
 - **CodeGraph:** `.codegraph/` é a fonte primária; consulte com `codegraph query/explore/callers/callees/impact/node` antes de abrir arquivo. Projeto médio/grande sem índice: `codegraph init -y --local-only .` (local, rápido). Código mudou: `codegraph sync .`.
