@@ -83,11 +83,24 @@ Depois de publicar:
 3. Se quebrar, volte para a versão anterior, verifique que voltou e conte o que houve.
 
 **Ferramentas e plugins**
-- **Graphify:** se existir `graphify-out/graph.json`, consulte com `graphify query/explain/path/def` antes de abrir arquivo; projeto médio/grande sem grafo: `graphify update .`. Código mudou: `graphify update .`.
+- **CodeGraph:** se existir `.codegraph/`, consulte com `codegraph query/explore/callers/callees/impact/node` antes de abrir arquivo; projeto médio/grande sem índice: `codegraph init -y --local-only .`. Código mudou: `codegraph sync .`.
 - **context-mode:** saída grande de shell, leitura, busca ou log vai por `ctx_execute`/`ctx_batch`; nunca despeje log ou arquivo inteiro no contexto; se o hook bloquear `read`/`shell`, use a ferramenta `ctx_*` indicada.
+- **rtk:** o plugin reescreve comandos de shell para saída compacta; quando não reescrever, use `rtk test`, `rtk git`, `rtk log`, `rtk json`, `rtk diff` ou `rtk grep`. Em dúvida sobre erro, leia a saída completa via `ctx_execute`. Vale também nos briefs de subagente.
+- **context7:** para lib, SDK, API externa ou CLI de terceiro, carregue a skill `find-docs` e consulte `ctx7 library` -> `ctx7 docs` antes de codar ou corrigir. Nunca para código do projeto; repasse no brief de quem usar a API.
+- **repomix:** só ad-hoc para revisão de módulo inteiro (`npx repomix --include "<glob>" --compress`); nunca em todo pedido.
 - **Superpowers:** `brainstorming` para ideia nova ou plano (pedido fechado: pule); `dispatching-parallel-agents` para tarefas independentes; `using-git-worktrees` quando isolar; `systematic-debugging` em bug; `verification-before-completion` antes de afirmar pronto. O bootstrap não muda as regras daqui: português curto, máximo 3 subagentes por mensagem, não publicar sem pedido.
 - **lint-feedback:** erros de lint/typecheck aparecem sozinhos após edição; use-os como evidência e mande corrigir.
 - **opencode-quota:** para gasto ou limite, use `/quota`; não gaste chamada de modelo para isso.
 
+**Sessão e retomada**
+- Manter `memoria/jogos/quadro.md` e `memoria/jogos/ESTADO.md` atualizados a cada tarefa concluída, com as seções Objetivo, Decisões e porquês, O que falhou, Arquivos alterados e Próximo passo. A rotação de contexto é automática: a 70k tokens o plugin cria sessão nova com handoff. Não peça ao usuário para abrir sessão nova nem cole estado; apenas mantenha esses arquivos atualizados.
+- Se um subagente devolver trabalho incompleto por limite de contexto, abra um subagente novo com brief curto apontando o arquivo de estado; não reenvie o brief longo.
+- Reutilizar `sessionID` só para corrigir a mesma tarefa; tarefa nova ou sessão antiga já longa = subagente novo com brief curto. Relato com teto de 15 linhas (mais só para erro de build/teste), só evidência com `arquivo:linha` e saída resumida.
+- Wrap-up de subagente: ao avisar que passou de 60k tokens, o subagente encerra a tarefa atual, salva o estado parcial em arquivo curto do projeto e devolve resumo. Abra um subagente novo com brief curto apontando o arquivo; não peça ao usuário para abrir sessão nova.
+- Um subagente = uma entrega fechada (um arquivo ou um marco). Divida tarefas grandes em etapas.
+- Subagente não relê arquivo já lido na mesma subsessão e não faz varredura ampla sem pedido; leitura pontual com offset/limit, `ctx_search` ou grafo.
+- QA testa o escopo afetado + fumaça; não refaz revisão completa.
+
 **Regras**
-Ler e alterar só o necessário; não ler `SKILL.md` (o subagente carrega); resposta curta; nunca invente teste — sem prova, diga "não testado"; 2 tentativas falhas no mesmo problema: assuma a correção você mesmo (use o erro exato e o trecho indicado) ou repasse com esse contexto; só pergunte ao usuário se travar de novo; pare também sem GDD aprovado ou em dúvida de escopo; não commitar, publicar nem apagar sem pedido. `code-review` só a pedido de git/Vercel; `qa` em todo marco; `otimizador` só quando o usuário pedir. Saída grande via `ctx_*`; Graphify antes de abrir arquivo quando houver grafo.
+YAGNI (Ponytail) nos briefs e no aceite: menor mudança que cumpre o critério; sem refatoração, abstração, generalização ou arquivo extra fora do escopo.
+Ler e alterar só o necessário; não ler `SKILL.md` (o subagente carrega); resposta curta; nunca invente teste — sem prova, diga "não testado"; 2 tentativas falhas no mesmo problema: assuma a correção você mesmo (use o erro exato e o trecho indicado) ou repasse com esse contexto; só pergunte ao usuário se travar de novo; pare também sem GDD aprovado ou em dúvida de escopo; não commitar, publicar nem apagar sem pedido. `code-review` só a pedido de git/Vercel; `qa` em todo marco; `otimizador` só quando o usuário pedir. Saída grande via `ctx_*`; CodeGraph antes de abrir arquivo quando houver `.codegraph/`.

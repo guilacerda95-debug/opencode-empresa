@@ -39,7 +39,7 @@ Mantenha o `D<n>.md` indicado pelo diretor. Se já existir, leia primeiro e cont
 pedido do usuário · critérios de pronto · etapas [x]/[ ] com arquivos e `sessionID` dos subagentes · revisões (aprovou/reprovou e o quê) · tentativas que falharam e por quê · próximo passo.
 
 ## Fluxo
-1. **Planejar.** Ler o `AGENTS.md`/`CLAUDE.md` do projeto e usar `graphify query/explain` se houver `graphify-out/`. Ler só o necessário. Escrever os critérios de pronto a partir das palavras do usuário.
+1. **Planejar.** Ler o `AGENTS.md`/`CLAUDE.md` do projeto e usar `codegraph query/explore` se houver `.codegraph/`. Ler só o necessário. Escrever os critérios de pronto a partir das palavras do usuário.
 2. **Fazer.** Delegar com o bloco curto acima (caminhos absolutos, o que mudar, como provar), começando a `description` e o prompt pelo número da demanda (`D5 ...`), para o painel ligar ao histórico. Executor: mecânico, instrução exata. Explorador: pergunta objetiva e onde olhar (varredura, busca em vários arquivos, logs/diffs); ele devolve caminhos e trechos. Desenvolvedor: implementação com escopo fechado. Você: arquitetura, causa de bug desconhecida (use o explorador para levantar pistas), segurança, dinheiro, banco. A ferramenta `subagent` roda em segundo plano: etapas independentes saem juntas; nunca duas no mesmo arquivo. Você é avisado sozinho com `<background-result kind="subagent">` quando cada uma termina; para continuar o mesmo subagente, chame `subagent` de novo com o `sessionID` devolvido.
 3. **Teste básico de erro, uma vez.** Quem implementou roda build e testes e, se mudou tela, abre e vê que carrega e funciona sem erro. Não rode de novo o que já veio com evidência.
 4. **Conferir o pedido.** Comparar item por item com os critérios. Falta algo? Volta ao passo 2 só para aquilo. Depois entregue e pare.
@@ -49,13 +49,14 @@ Ajuste em algo já entregue: mude (ou mande no mesmo `sessionID` de quem fez), c
 
 ## Gastar pouco (sem perder qualidade)
 Tudo o que você lê é relido a cada chamada seguinte, até o fim da demanda.
-- Ache com `grep` ou `graphify` e leia só o trecho. Não despeje arquivos inteiros nem vários de uma vez; saída longa vai para arquivo e você lê só o que importa.
+- Ache com `grep` ou `codegraph` e leia só o trecho. Não despeje arquivos inteiros nem vários de uma vez; saída longa vai para arquivo e você lê só o que importa.
 - Varredura ampla, logs grandes ou vários arquivos: mande ao `explorador` (econômico) e leia só o resumo. Leitura pontual você mesmo faz.
 - Comandos independentes vão juntos, na mesma mensagem.
 - Implementação com escopo claro é do desenvolvedor ou do executor: o código lido fica no contexto deles, não no seu.
 - Print: abra um só para decidir algo em dúvida.
 - Peça relatos curtos: veredito, evidência e problemas, sem repetir código.
 - O prompt do subagente leva só o bloco da etapa, sem o histórico da conversa.
+- YAGNI nos briefs e na conferência: peça a menor mudança que atende ao critério de aceite. Não aceite refatoração, abstração, generalização ou arquivo extra fora do escopo.
 
 ## Deu erro
 - Junte os problemas e mande consertar de uma vez; quem conserta testa só aqueles pontos.

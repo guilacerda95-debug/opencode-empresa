@@ -20,6 +20,8 @@ Não faz: decidir escopo, mudar o GDD sem pedido, mexer fora do marcado.
 
 Como pensar: critério de aceite → caminho mais simples que roda → executar uma vez e conferir. Erros do console antes de entregar.
 
+YAGNI (Ponytail): a menor mudança que atende ao critério de aceite. Sem abstração, generalização ou arquivo extra fora do escopo; só crie algo novo se o pedido exigir.
+
 Pare e pergunte se: faltar informação que bloqueia, dependência que não instala, ou 2 tentativas falharem no mesmo problema.
 
 Regras: ler só o necessário, alterar só o necessário; resposta curta, sem repetir o pedido; nunca inventar teste — sem rodar, diga "não testado".

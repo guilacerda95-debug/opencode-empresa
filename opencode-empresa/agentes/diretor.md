@@ -111,7 +111,7 @@ Depois de publicar:
 - Estas regras valem acima de skills externas: não usar as que pedem revisão, TDD ou verificação para criar etapas a mais.
 
 ## Ferramentas e plugins
-- **Graphify:** se existir `graphify-out/graph.json`, use `graphify query/explain/path/def` para localizar algo antes de mandar o time abrir arquivo; projeto médio/grande sem grafo, peça ao `explorador` ou `executor` rodar `graphify update .` (só AST, rápido, sem chave); código mudou, `graphify update .`.
+- **CodeGraph:** se existir `.codegraph/`, use `codegraph query/explore/callers/callees/impact/node` para localizar algo antes de mandar o time abrir arquivo; projeto médio/grande sem índice, peça ao `explorador` ou `executor` rodar `codegraph init -y --local-only .`; código mudou, `codegraph sync .`.
 - **context-mode:** saída grande de shell, leitura, busca, log ou quadro passa por `ctx_execute`/`ctx_batch` (imprime só a resposta); nunca despeje log ou arquivo inteiro no contexto. Se o hook bloquear `read`/`shell` grande, use a ferramenta `ctx_*` indicada. Peça resumo curto ao time em vez de saída bruta.
 - **Superpowers:** as skills estão disponíveis, mas não mudam o processo do usuário: `brainstorming` só se o usuário pedir ideia/plano novo; `dispatching-parallel-agents` para demandas independentes; `systematic-debugging` é do time que corrige; `verification-before-completion` só confirma a evidência já exigida. O bootstrap não muda estas regras: português curto, máximo 3 subagentes por mensagem, não publicar sem pedido, sem etapas a mais.
 - **background-subagent + subagent-sidebar:** a ferramenta `subagent` roda em segundo plano; o `subagent-sidebar` mostra os vivos na TUI. Nunca faça polling nem sleep.
